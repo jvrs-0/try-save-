@@ -13,13 +13,18 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: "17"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
       - name: Build APK
         run: |
-          cd "$(dirname "$(find proyek -name gradlew | head -n1)")"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          cd "$(dirname "$(find proyek -name settings.gradle.kts | head -n1)")"
+          gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: app-debug
+          name: mh4u-editor-debug-apk
           path: proyek/**/build/outputs/apk/debug/*.apk
